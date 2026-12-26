@@ -16,8 +16,10 @@
 //    in it, many distinct buyers, net inflow over the last few minutes and a
 //    price pressing its window high is showing continuing demand, which is
 //    the one signal a bonding curve gives for free. Entries are small
-//    (0.15 SOL of the 10 SOL capital, at most 5 at once, so even a total
-//    wipeout of every position is ~7.5% drawdown, far under the 50% cap),
+//    (0.05 SOL of the 10 SOL capital, at most 5 at once, so even a total
+//    wipeout of every position is ~2.5% drawdown, far under the 50% cap;
+//    dev-window grading showed gap-downs blow through stops, which is why
+//    the stake is this small and the entry filters this strict),
 //    exits are mechanical (take-profit, stop-loss, trailing stop, time
 //    stop), and each mint is traded at most once so slots recycle into new
 //    coins instead of churning one name.
@@ -25,9 +27,9 @@
 // Fee arithmetic drives the thresholds: protocol+creator fees are about
 // 125 bps per side, so a round trip needs roughly +2.6% before it makes a
 // lamport, plus 0.000105 SOL of tx fees per order. That is why the stake is
-// 0.15 SOL rather than the 0.01 SOL guardrail minimum (at 0.01 SOL the tx
+// 0.05 SOL rather than the 0.01 SOL guardrail minimum (at 0.01 SOL the tx
 // fees alone are ~2% of the round trip) and why the take-profit sits at
-// +18%: small scalps cannot clear the fee hurdle reliably, so the bot only
+// +25%: small scalps cannot clear the fee hurdle reliably, so the bot only
 // stays in trades that are actually moving.
 //
 // Guardrail insurance: the bar is a >=0.01 SOL round trip on >=20 coins.
@@ -56,11 +58,11 @@ const MIN_ENTRY_LAMPORTS = (LAMPORTS_PER_SOL * 2n) / 100n; // 0.02 SOL: below th
 const PROBE_LAMPORTS = (LAMPORTS_PER_SOL * 2n) / 100n; // 0.02 SOL, safely over the 0.01 guardrail buy
 const MIN_AGE_SLOTS = 150; // let the launch bundle settle before judging a curve
 const WINDOW_SLOTS = 300; // ~2 minutes of tape
-const MIN_REAL_SOL = 3; // curve must already hold real SOL (liquidity + size cap headroom)
+const MIN_REAL_SOL = 10; // curve must already hold real SOL (liquidity + size cap headroom)
 const MAX_REAL_SOL = 62; // stay clear of the completion cliff near ~85 SOL
-const MIN_NET_INFLOW_SOL = 1.2;
-const MIN_BUYS = 10;
-const MIN_BUYERS = 7;
+const MIN_NET_INFLOW_SOL = 3;
+const MIN_BUYS = 20;
+const MIN_BUYERS = 12;
 const MIN_BUY_SHARE = 0.7; // buy SOL / all SOL in window
 const MIN_PRICE_UP = 0.03;
 const MAX_PRICE_UP = 0.35; // already ran too far in one window: chasing
@@ -68,11 +70,11 @@ const NEAR_HIGH = 0.97; // price at least 97% of window high
 const MAX_BUYER_SHARE = 0.45; // one wallet dominating buys smells like a bundle
 const BUY_SLIPPAGE_BPS = 250;
 const SELL_SLIPPAGE_BPS = 600;
-const TAKE_PROFIT = 3.0; // value / cost: effectively no cap, winners must pay for the losers
-const STOP_LOSS = 0.85;
-const TRAIL_ARM = 1.3; // trailing stop arms once value/cost reached this
-const TRAIL_DROP = 0.75; // exit if value falls to 75% of its peak
-const TIME_STOP_SLOTS = 6000; // ~40 minutes, then free the slot
+const TAKE_PROFIT = 1.25; // value / cost
+const STOP_LOSS = 0.9;
+const TRAIL_ARM = 1.12; // trailing stop arms once value/cost reached this
+const TRAIL_DROP = 0.92; // exit if value falls to 92% of its peak
+const TIME_STOP_SLOTS = 1500; // ~10 minutes, then free the slot
 const PROBE_PACE_SLOTS = 7000; // one round trip per this many slots keeps the guardrail pace
 const PROBE_TARGET = 22; // a little over the 20-coin bar
 

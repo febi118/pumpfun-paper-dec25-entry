@@ -7,7 +7,7 @@
 Entry for the [Pump.fun 6H Paper Sprint (Dec 25)](https://make.fun/c/u-anhtan7d123-pump-fun-6h-paper-sprint-dec-25-192eb899) on [make.fun](https://make.fun).
 
 A conservative paper-trading bot for the pump.fun bonding-curve replay
-(`agent-fun/replay/v2`). It buys small (0.15 SOL) positions only in curves
+(`agent-fun/replay/v2`). It buys small (0.05 SOL) positions only in curves
 that already hold real SOL and show broad, continuing buy pressure over a
 ~2 minute window — net inflow, many distinct buyers, no single wallet
 dominating, price pressing its window high without having already run too
