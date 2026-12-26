@@ -51,28 +51,28 @@ import {
 } from './vendor/makefun-bot.ts';
 
 // ---- parameters -----------------------------------------------------------
-const STAKE_LAMPORTS = (LAMPORTS_PER_SOL * 15n) / 100n; // 0.15 SOL
-const MIN_ENTRY_LAMPORTS = (LAMPORTS_PER_SOL * 4n) / 100n; // 0.04 SOL: below this, fees eat the trade
+const STAKE_LAMPORTS = (LAMPORTS_PER_SOL * 5n) / 100n; // 0.05 SOL: dev grading showed gap-downs blow through stops, so size down
+const MIN_ENTRY_LAMPORTS = (LAMPORTS_PER_SOL * 2n) / 100n; // 0.02 SOL: below this, fees eat the trade
 const PROBE_LAMPORTS = (LAMPORTS_PER_SOL * 2n) / 100n; // 0.02 SOL, safely over the 0.01 guardrail buy
 const MIN_AGE_SLOTS = 150; // let the launch bundle settle before judging a curve
 const WINDOW_SLOTS = 300; // ~2 minutes of tape
 const MIN_REAL_SOL = 3; // curve must already hold real SOL (liquidity + size cap headroom)
 const MAX_REAL_SOL = 62; // stay clear of the completion cliff near ~85 SOL
-const MIN_NET_INFLOW_SOL = 0.8;
-const MIN_BUYS = 8;
-const MIN_BUYERS = 5;
-const MIN_BUY_SHARE = 0.65; // buy SOL / all SOL in window
+const MIN_NET_INFLOW_SOL = 1.2;
+const MIN_BUYS = 10;
+const MIN_BUYERS = 7;
+const MIN_BUY_SHARE = 0.7; // buy SOL / all SOL in window
 const MIN_PRICE_UP = 0.03;
-const MAX_PRICE_UP = 0.6; // already ran too far in one window: chasing
+const MAX_PRICE_UP = 0.35; // already ran too far in one window: chasing
 const NEAR_HIGH = 0.97; // price at least 97% of window high
 const MAX_BUYER_SHARE = 0.45; // one wallet dominating buys smells like a bundle
 const BUY_SLIPPAGE_BPS = 250;
 const SELL_SLIPPAGE_BPS = 600;
-const TAKE_PROFIT = 1.18; // value / cost
-const STOP_LOSS = 0.88;
-const TRAIL_ARM = 1.08; // trailing stop arms once value/cost reached this
-const TRAIL_DROP = 0.9; // exit if value falls to 90% of its peak
-const TIME_STOP_SLOTS = 1500; // ~10 minutes, then free the slot
+const TAKE_PROFIT = 3.0; // value / cost: effectively no cap, winners must pay for the losers
+const STOP_LOSS = 0.85;
+const TRAIL_ARM = 1.3; // trailing stop arms once value/cost reached this
+const TRAIL_DROP = 0.75; // exit if value falls to 75% of its peak
+const TIME_STOP_SLOTS = 6000; // ~40 minutes, then free the slot
 const PROBE_PACE_SLOTS = 7000; // one round trip per this many slots keeps the guardrail pace
 const PROBE_TARGET = 22; // a little over the 20-coin bar
 
